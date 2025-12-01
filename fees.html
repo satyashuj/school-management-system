@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fees Structure - My School</title>
+
+<style>
+body { font-family:Arial;background:#eef5ff;margin:0; }
+.nav { background:#0052cc;padding:15px;text-align:center; }
+.nav a { color:white;font-weight:bold;text-decoration:none;font-size:18px; }
+
+.table-box {
+    width:80%;margin:40px auto;padding:20px;background:white;
+    border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+h2{text-align:center;color:#0052cc;margin-bottom:20px;}
+table { width:100%;border-collapse:collapse;font-size:18px; }
+th,td { border:2px solid #0052cc;padding:10px;text-align:center; }
+th { background:#0052cc;color:white; }
+.pay-btn {
+    background:#009933;color:white;padding:10px 15px;
+    border:none;border-radius:5px;cursor:pointer;font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="index.html">⬅ Back to Home</a>
+</div>
+
+<div class="table-box">
+    <h2>📘 School Fees Structure</h2>
+    <table>
+        <tr>
+            <th>Class</th>
+            <th>Annual Fees</th>
+            <th>Action</th>
+        </tr>
+
+        <tr>
+            <td>Class 1 - 5</td>
+            <td>₹ 12,000/-</td>
+            <td><button class="pay-btn" onclick="pay('12,000')">Pay Now</button></td>
+        </tr>
+
+        <tr>
+            <td>Class 6 - 8</td>
+            <td>₹ 18,000/-</td>
+            <td><button class="pay-btn" onclick="pay('18,000')">Pay Now</button></td>
+        </tr>
+
+        <tr>
+            <td>Class 9 - 10</td>
+            <td>₹ 25,000/-</td>
+            <td><button class="pay-btn" onclick="pay('25,000')">Pay Now</button></td>
+        </tr>
+
+        <tr>
+            <td>Class 11 - 12</td>
+            <td>₹ 30,000/-</td>
+            <td><button class="pay-btn" onclick="pay('30,000')">Pay Now</button></td>
+        </tr>
+
+    </table>
+</div>
+
+<script>
+function pay(amount){
+    localStorage.setItem("pendingFees", amount);
+    window.location.href = "student-fee-payment.html";
+}
+</script>
+
+</body>
+</html>

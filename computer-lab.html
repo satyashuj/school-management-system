@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Lab - My School</title>
+
+<style>
+body{font-family:Arial;background:#f7faff;margin:0;}
+.navbar{
+    background:#0052cc;color:white;padding:18px 40px;
+    display:flex;justify-content:space-between;align-items:center;
+}
+.navbar a{color:white;text-decoration:none;margin-left:12px;font-weight:bold;}
+
+.container {
+    width:85%;
+    display:flex;
+    gap:25px;
+    margin:35px auto;
+}
+
+/* LEFT Content */
+.content{
+    width:60%;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+h2{color:#003d99;margin-bottom:12px;font-size:26px;}
+ul{font-size:18px;margin-left:20px;line-height:28px;}
+.fees-box{
+    margin-top:20px;padding:12px 20px;
+    background:#0052cc;color:white;
+    width:max-content;border-radius:8px;
+    font-size:20px;
+}
+
+/* RIGHT IMAGE */
+.right-img-box{
+    width:40%;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+    text-align:center;
+}
+.right-img-box img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:10px;
+}
+.right-img-box p{
+    font-size:18px;
+    color:#003d99;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Footer */
+footer{text-align:center;background:#003d99;color:white;padding:12px;margin-top:40px;}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <h2>Computer Lab</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LEFT Information -->
+    <div class="content">
+        <h2>Computer Lab Facilities</h2>
+        <ul>
+            <li>High Performance Computers</li>
+            <li>Fast Internet & Wi-Fi Access</li>
+            <li>Computer Education from Class 1</li>
+            <li>Programming & IT Training</li>
+            <li>Digital E-Learning Resources</li>
+        </ul>
+
+        <div class="fees-box">Computer Lab Fees: ₹250 / Month</div>
+    </div>
+
+    <!-- RIGHT Image -->
+    <div class="right-img-box">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxcaExX6-nscYAQUnUDVvLQX_58_8_lf6UKw&s" alt="Computer Lab Image">
+        <p>Modern Computer Technology Setup</p>
+    </div>
+
+</div>
+
+<footer>© 2025 My School - All Rights Reserved</footer>
+
+</body>
+</html>

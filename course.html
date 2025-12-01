@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses - My School</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#eef5ff;
+    margin:0;
+}
+.navbar {
+    background:#0052cc;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+.navbar a {
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:none;
+}
+.container {
+    width:90%;
+    margin:40px auto;
+}
+h2 { text-align:center;color:#0052cc;margin-bottom:20px; }
+
+.course-box {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    margin-bottom:20px;
+}
+.course-box h3 {
+    margin:0;
+    color:#222;
+}
+
+.subjects {
+    margin:10px 0;
+}
+.view-btn {
+    background:#ff9900;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="course.html" style="text-decoration:underline;">Courses</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+</div>
+
+<div class="container">
+<h2>📚 Our School Courses</h2>
+
+<div class="course-box">
+    <h3>Class 1 - 5 (Primary)</h3>
+    <p class="subjects">Subjects: English, Hindi, Math, EVS, Drawing</p>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=primary'">View Details</button>
+</div>
+
+<div class="course-box">
+    <h3>Class 6 - 8 (Middle School)</h3>
+    <p class="subjects">Subjects: English, Hindi, Math, Science, Social Science, Computer</p>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=middle'">View Details</button>
+</div>
+
+<div class="course-box">
+    <h3>Class 9 - 10 (High School)</h3>
+    <p class="subjects">Subjects: English, Math, Science, Biology, Physics, Chemistry, Hindi, Social Science</p>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=high'">View Details</button>
+</div>
+
+<div class="course-box">
+    <h3>Class 11 - 12 (Senior Secondary)</h3>
+    <p>Streams:</p>
+    <ul>
+        <li><strong>Science:</strong> PCM / PCB</li>
+        <li><strong>Commerce:</strong> Accountancy, Business Studies, Economics</li>
+        <li><strong>Arts:</strong> History, Geography, Political Science</li>
+    </ul>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=senior'">View Details</button>
+</div>
+
+
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses - My School</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#eef5ff;
+    margin:0;
+    scroll-behavior: smooth; /* Smooth Back Scroll */
+}
+.navbar {
+    background:#0052cc;
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+.navbar a {
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:none;
+}
+.container {
+    width:90%;
+    margin:40px auto;
+}
+h2 { text-align:center;color:#0052cc;margin-bottom:20px; }
+
+.course-box {
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    margin-bottom:20px;
+}
+.course-box h3 {
+    margin:0;
+    color:#222;
+}
+
+.subjects {
+    margin:10px 0;
+}
+.view-btn {
+    background:#ff9900;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="course.html" style="text-decoration:underline;">Courses</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+</div>
+
+<div class="container">
+<h2>📚 Our School Courses</h2>
+
+<div id="primary" class="course-box">
+    <h3>Class 1 - 5 (Primary)</h3>
+    <p class="subjects">Subjects: English, Hindi, Math, EVS, Drawing</p>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=primary#primary'">View Details</button>
+</div>
+
+<div id="middle" class="course-box">
+    <h3>Class 6 - 8 (Middle School)</h3>
+    <p class="subjects">Subjects: English, Hindi, Math, Science, Social Science, Computer</p>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=middle#middle'">View Details</button>
+</div>
+
+<div id="high" class="course-box">
+    <h3>Class 9 - 10 (High School)</h3>
+    <p class="subjects">Subjects: English, Math, Science, Biology, Physics, Chemistry, Hindi, Social Science</p>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=high#high'">View Details</button>
+</div>
+
+<div id="senior" class="course-box">
+    <h3>Class 11 - 12 (Senior Secondary)</h3>
+    <p>Streams:</p>
+    <ul>
+        <li><strong>Science:</strong> PCM / PCB</li>
+        <li><strong>Commerce:</strong> Accountancy, Business Studies, Economics</li>
+        <li><strong>Arts:</strong> History, Geography, Political Science</li>
+    </ul>
+    <button class="view-btn" onclick="window.location.href='course-details.html?course=senior#senior'">View Details</button>
+</div>
+
+</div>
+
+</body>
+</html>

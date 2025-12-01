@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#eef5ff;
+    margin:0;
+}
+.dashboard-box {
+    width: 80%;
+    margin: 50px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+.logout-btn {
+    background:#d10000;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+    font-weight:bold;
+    text-decoration:none;
+    float:right;
+}
+.btn {
+    background:#0052cc;
+    color:white;
+    padding:10px 15px;
+    border:none;
+    margin-top:10px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body onload="loadStudent()">
+
+<p id="noticeBox" style="color:green;font-weight:bold;text-align:center;"></p>
+
+<section class="dashboard-box">
+
+<a href="#" onclick="studentLogout()" class="logout-btn">Logout</a>
+
+<h2>Welcome, <span id="stuName"></span></h2>
+<h3>Your Class: <span id="stuClass"></span></h3>
+<h4>Your Email: <span id="stuEmail"></span></h4>
+
+<!-- ACTION BUTTONS -->
+<button onclick="viewAdmitCard()" class="btn">View Admit Card</button>
+<div id="showCard"></div>
+
+<button onclick="window.location.href='fees.html'" class="btn">Pay School Fees</button>
+<button onclick="window.location.href='class-timetable.html'" class="btn">📚 View Class Time Table</button>
+<button onclick="window.location.href='teacher-timetable.html'" class="btn">View Teacher Time Table</button>
+
+
+<a class="btn" href="id-card.html">View ID Card</a>
+
+<button onclick="viewResult()" class="btn">View Result</button>
+<div id="resultBox"></div>
+
+</section>
+
+<script>
+// Load Student Info
+function loadStudent(){
+    let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+    if(!stu){
+        window.location.href = "student-login.html";
+        return;
+    }
+    stuName.innerText = stu.name;
+    stuClass.innerText = stu.cls;
+    stuEmail.innerText = stu.email;
+
+    let n = localStorage.getItem("schoolNotice");
+    if(n) noticeBox.innerText = "📣 " + n;
+}
+
+// Logout
+function studentLogout(){
+    localStorage.removeItem("loggedStudent");
+    window.location.href = "student-login.html";
+}
+
+// VIEW ADMIT CARD
+function viewAdmitCard(){
+    let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+    let data = JSON.parse(localStorage.getItem("admit_"+stu.studentID));
+
+    if(!data){
+        showCard.innerHTML = "<p style='color:red'>❌ No Admit Card Found</p>";
+        return;
+    }
+
+    showCard.innerHTML = `
+    <div style="border:2px solid #0052cc;padding:15px;border-radius:10px;text-align:center;background:#fff;margin-top:10px;">
+        <h3>🎓 Admit Card 🎓</h3>
+        <img src="${stu.photo}" style="width:100px;height:100px;border-radius:6px;">
+        <p><b>Name:</b> ${stu.name}</p>
+        <p><b>ID:</b> ${stu.studentID}</p>
+        <p><b>Subject:</b> ${data.subject}</p>
+        <p><b>Date:</b> ${data.date}</p>
+        <p><b>Time:</b> ${data.time}</p>
+        <p><b>Center:</b> ${data.center}</p>
+        <button class="btn" onclick="window.print()">Download / Print</button>
+    </div>`;
+}
+
+// VIEW RESULT
+function viewResult(){
+    let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+    let data = JSON.parse(localStorage.getItem("result_"+stu.studentID));
+
+    if(!data){
+        resultBox.innerHTML = "<p style='color:red'>❌ Result Not Available</p>";
+        return;
+    }
+
+    resultBox.innerHTML = `
+    <div style="border:2px solid #0052cc;padding:15px;border-radius:10px;background:#fff;margin-top:10px;">
+        <h3>📚 Your Result</h3>
+        <p><b>Name:</b> ${stu.name}</p>
+        <p><b>ID:</b> ${stu.studentID}</p>
+        <p><b>Total:</b> ${data.total}</p>
+        <p><b>Percentage:</b> ${data.percent}%</p>
+        <button class="btn" onclick="window.print()">Download Result</button>
+    </div>`;
+}
+</script>
+
+</body>
+</html>

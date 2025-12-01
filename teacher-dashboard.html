@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+
+<style>
+body{font-family:Arial;background:#e9f2ff;margin:0;}
+.navbar{background:#0052cc;color:white;padding:15px;display:flex;
+justify-content:space-between;align-items:center;}
+.navbar a{color:white;text-decoration:none;font-weight:bold;}
+
+.container{width:90%;margin:20px auto;background:white;padding:20px;
+border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);}
+.student-table{width:100%;border-collapse:collapse;margin-top:20px;}
+.student-table th,.student-table td{
+border:1px solid #0052cc;padding:10px;text-align:center;}
+.btn{background:#009933;color:white;padding:8px 15px;
+border-radius:5px;border:none;font-weight:bold;cursor:pointer;}
+.logout{background:#cc0000;}
+.success{color:green;font-weight:bold;}
+</style>
+
+</head>
+<body onload="loadTeacherDashboard()">
+
+<header class="navbar">
+<h2>Teacher Dashboard</h2>
+<a href="#" onclick="teacherLogout()">Logout</a>
+</header>
+
+<div class="container">
+<p>Welcome, <strong id="teacherName"></strong></p>
+<p>Class Assigned: <strong id="teacherClass"></strong></p>
+
+<h3>Add Student to Your Class</h3>
+<input type="text" id="newStuName" placeholder="Student Name">
+<button onclick="addStudentByTeacher()" class="btn">Add Student</button>
+
+<p id="msg" class="success"></p>
+
+<h3>Your Class Students</h3>
+<table class="student-table" id="classTable">
+<tr><th>Name</th></tr>
+</table>
+
+</div>
+<button class="btn" onclick="sendAddStudentRequest()">Request Add Student</button>
+
+
+<!-- INTERNAL JAVASCRIPT -->
+<script>
+// ================= TEACHER LOGIN REDIRECT CHECK ===============
+function loadTeacherDashboard() {
+    let name = localStorage.getItem("teacherName");
+    let tclass = localStorage.getItem("teacherClass");
+
+    if (!name) {
+        window.location.href = "teacher-login.html";
+        return;
+    }
+
+    document.getElementById("teacherName").innerText = name;
+    document.getElementById("teacherClass").innerText = tclass;
+
+    loadStudents();
+}
+
+
+function sendAddStudentRequest(){
+    let name = document.getElementById("newStuName").value.trim();
+    if(name===""){ alert("Enter student name"); return; }
+
+    let req = JSON.parse(localStorage.getItem("requests")) || [];
+    req.push({type:"addStudent", student:name, status:"pending"});
+    localStorage.setItem("requests", JSON.stringify(req));
+
+    alert("Request sent for Principal approval ✔");
+}
+// ================= ADD STUDENT ===================
+function addStudentByTeacher() {
+    let newStudent = document.getElementById("newStuName").value.trim();
+    let msg = document.getElementById("msg");
+
+    if (newStudent === "") {
+        msg.innerText = "Enter a Student Name!";
+        return;
+    }
+
+    let students = JSON.parse(localStorage.getItem("teacherStudents")) || [];
+    students.push(newStudent);
+
+    localStorage.setItem("teacherStudents", JSON.stringify(students));
+
+    document.getElementById("newStuName").value = "";
+    msg.innerText = "Student Added Successfully! ✔";
+
+    loadStudents();
+}
+
+// ================= SHOW STUDENTS IN TABLE ==================
+function loadStudents() {
+    let students = JSON.parse(localStorage.getItem("teacherStudents")) || [];
+    let table = document.getElementById("classTable");
+
+    table.innerHTML = `<tr><th>Name</th></tr>`; 
+
+    students.forEach(stu => {
+        table.innerHTML += `<tr><td>${stu}</td></tr>`;
+    });
+}
+
+// ================= LOGOUT ==================
+function teacherLogout() {
+    localStorage.removeItem("teacherName");
+    localStorage.removeItem("teacherClass");
+    window.location.href = "teacher-login.html";
+}
+</script>
+
+</body>
+</html>

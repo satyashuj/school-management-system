@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admission Successful</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#d8efff;
+    margin:0;
+}
+.box{
+    width:350px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 12px rgba(0,0,0,.3);
+}
+img{
+    width:120px;
+    height:120px;
+    border-radius:8px;
+    margin-top:10px;
+}
+.qr{
+    margin-top:10px;
+    width:140px;
+    height:140px;
+}
+.btn{
+    background:#0052cc;
+    color:white;
+    padding:10px;
+    border:none;
+    width:100%;
+    font-size:18px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+<h2>🎉 Registration Successful!</h2>
+
+<p><strong>ID Assign Successfully</strong></p>
+
+<img id="stuPhoto">
+<p><strong>Student ID:</strong> <span id="sid"></span></p>
+<p><strong>Class:</strong> <span id="sclass"></span></p>
+
+<img id="qrCode" class="qr">
+
+<button class="btn" onclick="window.location.href='student-login.html'">
+Login Now
+</button>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("lastRegisteredStudent"));
+
+if(data){
+    document.getElementById("sid").innerText = data.studentID;
+    document.getElementById("sclass").innerText = data.cls;
+    document.getElementById("stuPhoto").src = data.photo;
+    document.getElementById("qrCode").src = data.qr;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principal Dashboard</title>
+<link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <h2>Principal Dashboard</h2>
+    <button class="logout-btn" onclick="logoutPrincipal()">Logout</button>
+</div>
+
+<div class="container">
+
+    <h3>👨‍🏫 Manage Teachers</h3>
+    <input type="text" id="teacherName" placeholder="Enter Teacher Name">
+    <button class="btn" onclick="addTeacher()">Add Teacher</button>
+    <ul id="teacherList"></ul>
+
+    <h3>💰 Fees Status</h3>
+    <button class="btn" onclick="checkFees()">View Fees Payments</button>
+    <p id="feesInfo"></p>
+
+    <h3>📚 Result Management</h3>
+    <button class="btn" onclick="publishResult()">Publish Result</button>
+    <p id="resultMsg"></p>
+
+</div>
+<h3>📝 Pending Requests</h3>
+<table id="reqTable" border="1" cellpadding="10"></table>
+<textarea id="notice" placeholder="Write notice for students"></textarea>
+<button onclick="sendNotice()">Send to Students</button>
+<script>
+function loadRequests(){
+    let data = JSON.parse(localStorage.getItem("requests")) || [];
+    let table = `<tr><th>Action</th><th>Student</th><th>Status</th><th>Approve</th><th>Reject</th></tr>`;
+    
+    data.forEach((r,i)=>{
+        table += `<tr>
+            <td>${r.type}</td>
+            <td>${r.student}</td>
+            <td>${r.status}</td>
+            <td><button onclick="approve(${i})">✔</button></td>
+            <td><button onclick="reject(${i})">✖</button></td>
+        </tr>`;
+    });
+
+    document.getElementById("reqTable").innerHTML = table;
+}
+
+function approve(i){
+    let req = JSON.parse(localStorage.getItem("requests"));
+    let student = {name:req[i].student};
+    let list = JSON.parse(localStorage.getItem("students")) || [];
+    list.push(student);
+    localStorage.setItem("students", JSON.stringify(list));
+    req.splice(i,1);
+    localStorage.setItem("requests", JSON.stringify(req));
+    loadRequests();
+}
+
+function reject(i){
+    let req = JSON.parse(localStorage.getItem("requests"));
+    req.splice(i,1);
+    localStorage.setItem("requests", JSON.stringify(req));
+    loadRequests();
+}
+
+function sendNotice(){
+    localStorage.setItem("schoolNotice", document.getElementById("notice").value);
+    alert("📢 Notice sent to all students!");
+}
+window.onload = loadRequests;
+</script>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

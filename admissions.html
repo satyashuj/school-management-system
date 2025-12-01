@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions - My School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h1 class="logo">My School</h1>
+    <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="admissions.html">Admissions</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</header>
+
+<section class="page">
+
+    <section class="page">
+    <h2>Online Admission Form</h2>
+
+    <form id="admissionForm" class="admission-form">
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name">
+
+        <label>Class</label>
+        <select id="class">
+            <option value="">Select Class</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label>Phone</label>
+        <input type="text" id="phone" placeholder="Enter phone number">
+
+        <label>YOUR CLASS</label>
+        <textarea id="message" placeholder="Write something"></textarea>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <p id="successMsg" class="success"></p>
+</section>
+
+    <h2>Admission Information</h2>
+    <p>Admission forms are available for all classes.</p>
+</section>
+
+<footer>
+    <p>© 2025 My School - All Rights Reserved.</p>
+</footer>
+</body>
+</html>

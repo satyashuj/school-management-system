@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admit Card Generator</title>
+
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:#e9f2ff;
+    margin:0;
+}
+.container{
+    width:400px;
+    background:#fff;
+    margin:30px auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+input{
+    width:97%;
+    padding:10px;
+    margin:8px 0;
+    border:2px solid #0052cc;
+    border-radius:5px;
+}
+button{
+    background:#0052cc;
+    color:white;
+    border:none;
+    width:100%;
+    padding:12px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:10px;
+    font-weight:bold;
+}
+.admit-card{
+    background:white;
+    padding:20px;
+    width:350px;
+    margin:20px auto;
+    border:2px solid #0052cc;
+    border-radius:10px;
+    display:none;
+    text-align:center;
+}
+.admit-card img{
+    width:100px;
+    height:100px;
+    border-radius:5px;
+    object-fit:cover;
+    border:2px solid #0052cc;
+    margin-bottom:10px;
+}
+.print-btn{
+    background:#008000;
+    width:90%;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Generate Admit Card</h2>
+
+<input type="file" id="photo" accept="image/*">
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="text" id="roll" placeholder="Roll Number">
+<input type="text" id="subject" placeholder="Subject">
+<input type="date" id="examDate">
+<input type="time" id="examTime">
+<input type="text" id="center" placeholder="Exam Center">
+
+<button onclick="generateAdmitCard()">Generate</button>
+</div>
+
+<div class="admit-card" id="card">
+<h3>🎓 SCHOOL EXAM ADMIT CARD 🎓</h3>
+
+<img id="cPhoto" src="">
+
+<h4 id="cName"></h4>
+<p><strong>Roll No:</strong> <span id="cRoll"></span></p>
+<p><strong>Subject:</strong> <span id="cSubject"></span></p>
+<p><strong>Exam Date:</strong> <span id="cDate"></span></p>
+<p><strong>Exam Time:</strong> <span id="cTime"></span></p>
+<p><strong>Center:</strong> <span id="cCenter"></span></p>
+
+<br>
+<button class="print-btn" onclick="window.print()">Print Admit Card</button>
+</div>
+
+<script>
+function generateAdmitCard(){
+    let photoFile = document.getElementById("photo").files[0];
+    let name = document.getElementById("name").value.trim();
+    let roll = document.getElementById("roll").value.trim();
+    let subject = document.getElementById("subject").value.trim();
+    let date = document.getElementById("examDate").value;
+    let time = document.getElementById("examTime").value;
+    let center = document.getElementById("center").value.trim();
+
+    if(!photoFile || name=="" || roll=="" || subject=="" || date=="" || time=="" || center==""){
+        alert("⚠️ Please fill all fields & upload photo!");
+        return;
+    }
+
+    let reader = new FileReader();
+    reader.onload = function(){
+        document.getElementById("cPhoto").src = reader.result;
+    }
+    reader.onload = function(){
+    let admitData = {
+        name,
+        roll,
+        subject,
+        date,
+        time,
+        center,
+        photo: reader.result
+    };
+    localStorage.setItem(roll, JSON.stringify(admitData));
+
+    document.getElementById("cPhoto").src = reader.result;
+};
+reader.readAsDataURL(photoFile);
+
+    reader.readAsDataURL(photoFile);
+
+    document.getElementById("cName").innerText = "Name: " + name;
+    document.getElementById("cRoll").innerText = roll;
+    document.getElementById("cSubject").innerText = subject;
+    document.getElementById("cDate").innerText = date;
+    document.getElementById("cTime").innerText = time;
+    document.getElementById("cCenter").innerText = center;
+
+    document.getElementById("card").style.display = "block";
+}
+</script>
+<script>
+function viewAdmitCard(){
+    let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+    if(!stu){
+        alert("Please Login First!");
+        return;
+    }
+
+    let data = JSON.parse(localStorage.getItem(stu.roll));
+    if(!data){
+        document.getElementById("showCard").innerHTML =
+            "<p style='color:red'>❌ No Admit Card Found! Contact Teacher.</p>";
+        return;
+    }
+
+    document.getElementById("showCard").innerHTML = `
+    <div style="border:2px solid #0052cc;border-radius:10px;padding:15px;text-align:center;margin-top:20px;background:white">
+        <h3>🎓 Admit Card 🎓</h3>
+        <img src="${data.photo}" style="width:100px;height:100px;border:2px solid #0052cc;margin-bottom:10px;border-radius:5px;object-fit:cover;">
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Roll No:</strong> ${data.roll}</p>
+        <p><strong>Subject:</strong> ${data.subject}</p>
+        <p><strong>Date:</strong> ${data.date}</p>
+        <p><strong>Time:</strong> ${data.time}</p>
+        <p><strong>Center:</strong> ${data.center}</p>
+        <br>
+        <button onclick="window.print()" style="background:green;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer;">Print / Download PDF</button>
+    </div>`;
+}
+</script>
+
+</body>
+</html>

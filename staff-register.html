@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Staff Account</title>
+
+<style>
+body{font-family:Arial;background:#eef5ff;text-align:center;margin:0;padding:40px;}
+.box{width:400px;margin:auto;background:white;padding:25px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.3);}
+.box input, select{width:85%;padding:10px;margin:8px;border:2px solid #0052cc;border-radius:6px;}
+.btn{width:90%;background:#007b00;color:white;padding:12px;border:none;border-radius:6px;font-weight:bold;}
+a{font-size:16px;color:#0052cc;text-decoration:none;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Create Staff Account</h2>
+
+<select id="role">
+    <option value="">Select Role</option>
+    <option value="Principal">Principal</option>
+    <option value="Vice Principal">Vice Principal</option>
+    <option value="Teacher">Teacher</option>
+</select>
+
+<input type="text" id="name" placeholder="Enter Full Name">
+<input type="password" id="pass" placeholder="Create Password">
+
+<button class="btn" onclick="registerStaff()">Register</button>
+
+<p id="msg"></p>
+<p><a href="staff-login.html">Already Registered? Login</a></p>
+</div>
+
+<script>
+function registerStaff(){
+    let role=document.getElementById("role").value;
+    let name=document.getElementById("name").value.trim();
+    let pass=document.getElementById("pass").value.trim();
+    let msg=document.getElementById("msg");
+
+    if(role==="" || name==="" || pass===""){
+        msg.innerHTML="⚠ All fields required!";
+        msg.style.color="red";
+        return;
+    }
+
+    let staff=JSON.parse(localStorage.getItem("staffData")) || [];
+
+    staff.push({role,name,pass});
+    localStorage.setItem("staffData",JSON.stringify(staff));
+
+    msg.innerHTML="🎉 Account Created Successfully!";
+    msg.style.color="green";
+
+    setTimeout(()=>{ window.location.href="staff-login.html"; },1500);
+}
+</script>
+
+</body>
+</html>

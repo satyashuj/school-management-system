@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - My School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h1 class="logo">Admin Dashboard</h1>
+    <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="dashboard.html">Dashboard</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+</header>
+<li><a href="#" onclick="logoutAdmin()">Logout</a></li>
+
+
+<section class="dashboard">
+    <div class="card dash-card">
+        <h3>Total Students</h3>
+        <p id="studentCount">350</p>
+    </div>
+    <div class="card dash-card">
+        <h3>Total Teachers</h3>
+        <p id="teacherCount">25</p>
+    </div>
+    <div class="card dash-card">
+        <h3>Total Classes</h3>
+        <p id="classCount">12</p>
+    </div>
+    <div class="card dash-card">
+        <h3>New Admissions</h3>
+        <p id="admissionCount">15</p>
+    </div>
+    <section class="admission-requests">
+    <h2>Pending Admission Requests</h2>
+    <input type="text" id="searchStudent" placeholder="Search student..." onkeyup="searchStudent()" style="margin:20px;">
+
+
+    <table class="student-table" id="admissionTable">
+        <tr>
+            <th>Name</th>
+            <th>Class</th>
+            <th>Approve</th>
+        </tr>
+    </table>
+</section>
+
+    <section class="add-student">
+    <h2>Add New Student</h2>
+
+    <input type="text" id="stuName" placeholder="Student Name">
+    <input type="text" id="stuClass" placeholder="Class">
+
+    <button onclick="addStudent()" class="btn">Add Student</button>
+
+    <table class="student-table" id="studentTable">
+        <tr>
+            <th>Name</th>
+            <th>Class</th>
+        </tr>
+    </table>
+</section>
+
+</section>
+
+<footer>
+    <p>© 2025 My School - Dashboard</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

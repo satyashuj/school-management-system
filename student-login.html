@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Left Image Panel -->
+    <div class="image-panel">
+        <img src="https://rukminim2.flixcart.com/image/704/844/kw85bww0/examination-pad/b/0/q/doraemon-team-wallpaper-mf156-premium-quality-clipboard-original-imag8y7haywczhqz.jpeg?q=20&crop=false" alt="Student Image">
+    </div>
+
+    <!-- Existing Login Box (No change inside this section) -->
+    <section class="login-box">
+        <h2>Student Login</h2>
+
+        <input type="text" id="studentName" placeholder="Enter Name">
+        <input type="password" id="studentPass" placeholder="Enter Password">
+
+        <button onclick="studentLogin()" class="btn">Login</button>
+        <p>Don't have an account? <a href="student-register.html">Create Account</a></p>
+
+        <p id="studentError" class="error"></p>
+    </section>
+
+</div>
+
+<script src="STUscript.js"></script>
+</body>
+</html>

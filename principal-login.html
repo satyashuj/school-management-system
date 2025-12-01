@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principal Login</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#e9f2ff;
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container{
+  width:850px;
+  background:white;
+  display:flex;
+  border-radius:12px;
+  box-shadow:0 0 12px rgba(0,0,0,.3);
+  overflow:hidden;
+}
+
+/* Left Side Photo Area */
+.left{
+  width:45%;
+  background:#003d99;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+.left img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+}
+
+/* Right Side Login Box */
+.right{
+  width:55%;
+  padding:40px 25px;
+  text-align:center;
+}
+input{
+  width:90%;
+  padding:12px;
+  margin:10px 0;
+  border:2px solid #0052cc;
+  border-radius:5px;
+}
+.btn{
+  background:#0052cc;
+  color:white;
+  padding:12px;
+  border:none;
+  width:95%;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:18px;
+  margin-top:10px;
+}
+.btn:hover{ background:#003d99; }
+.error{ color:red;font-weight:bold;margin-top:10px;}
+a{ text-decoration:none;color:#0052cc;font-size:14px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT FIXED PHOTO -->
+  <div class="left">
+      <img src="https://play-lh.googleusercontent.com/ei8ntbyLV4xoXhnTvTQaHAiehNpKI60VXUMwBbjw-eahRhOOuFp2ml1Rx37akLcFEQ" alt="Principal">
+  </div>
+
+  <!-- RIGHT LOGIN FORM -->
+  <div class="right">
+      <h2 style="color:#003d99;">Principal Login</h2>
+
+      <input type="text" id="pName" placeholder="Enter Username">
+      <input type="password" id="pPass" placeholder="Enter Password">
+
+      <button class="btn" onclick="login()">Login</button>
+      <p id="err" class="error"></p>
+
+      <p><a href="staff-login.html">⬅ Back</a></p>
+  </div>
+
+</div>
+
+<script>
+function login(){
+ let u=document.getElementById("pName").value.trim();
+ let p=document.getElementById("pPass").value.trim();
+
+ if(u==="principal" && p==="1234"){
+   localStorage.setItem("principal","true");
+   window.location.href="principal-dashboard.html";
+ }else{
+   err.innerText="❌ Invalid Username or Password!";
+ }
+}
+</script>
+
+</body>
+</html>

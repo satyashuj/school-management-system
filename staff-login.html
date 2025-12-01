@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Login</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#e9f3ff;
+    text-align:center;
+    margin:0;
+}
+.box{
+    width:350px;
+    margin:100px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+select, button{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:2px solid #0052cc;
+}
+.btn{
+    background:#0052cc;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+.btn:hover{
+    background:#003b99;
+}
+a{
+    color:#0052cc;
+    font-weight:bold;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Staff Login Portal</h2>
+
+<select id="loginType">
+    <option value="">Select Login Type</option>
+    <option value="principal-login.html">Principal Login</option>
+    <option value="vp-login.html">Vice Principal Login</option>
+    <option value="teacher-login.html">Teacher Login</option>
+</select>
+
+<button class="btn" onclick="goLogin()">Continue</button>
+
+<p><a href="index.html">Back to Home</a></p>
+</div>
+
+<script>
+function goLogin(){
+    let type = document.getElementById("loginType").value;
+    if(type){
+        window.location.href = type;
+    } else {
+        alert("Please select login type!");
+    }
+}
+</script>
+
+</body>
+</html>

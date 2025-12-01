@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generate Result Card</title>
+
+<style>
+body{font-family:Arial;background:#e9f2ff;margin:0;}
+.container{
+    width:400px;background:#fff;margin:30px auto;padding:20px;
+    border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+input{
+    width:96%;padding:10px;margin:8px 0;
+    border:2px solid #0052cc;border-radius:5px;
+}
+button{
+    width:100%;background:#0052cc;color:#fff;padding:10px;
+    border:none;border-radius:5px;cursor:pointer;font-weight:bold;
+}
+.result-preview{
+    width:350px;background:#fff;padding:20px;margin:20px auto;
+    border:2px solid #0052cc;border-radius:10px;display:none;text-align:center;
+}
+.result-preview table{
+    width:100%;border-collapse:collapse;
+}
+.result-preview th,.result-preview td{
+    border:1px solid #0052cc;padding:8px;
+}
+.print-btn{
+    background:green;margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Generate Result Card</h2>
+
+<input type="text" id="rName" placeholder="Student Name">
+<input type="text" id="rRoll" placeholder="Roll Number">
+
+<!-- Subjects & Marks -->
+<input type="number" id="s1" placeholder="Hindi Marks">
+<input type="number" id="s2" placeholder="English Marks">
+<input type="number" id="s3" placeholder="Math Marks">
+<input type="number" id="s4" placeholder="Science Marks">
+<input type="number" id="s5" placeholder="Computer Marks">
+
+<button onclick="generateResult()">Generate Result</button>
+</div>
+
+<div id="resultCard" class="result-preview">
+<h3>📚 Result Card</h3>
+<p id="showName"></p>
+<p id="showRoll"></p>
+
+<table>
+<tr><th>Subject</th><th>Marks</th></tr>
+<tr><td>Hindi</td><td id="m1"></td></tr>
+<tr><td>English</td><td id="m2"></td></tr>
+<tr><td>Math</td><td id="m3"></td></tr>
+<tr><td>Science</td><td id="m4"></td></tr>
+<tr><td>Computer</td><td id="m5"></td></tr>
+<tr><th>Total</th><th id="total"></th></tr>
+<tr><th>Percentage</th><th id="percent"></th></tr>
+</table>
+
+<button class="print-btn" onclick="window.print()">Print / Download Result</button>
+</div>
+
+<script>
+function generateResult(){
+    let name = rName.value.trim();
+    let roll = rRoll.value.trim();
+
+    if(name=="" || roll=="" ){alert("Enter name & roll!");return;}
+
+    let m1 = +s1.value; let m2 = +s2.value; let m3 = +s3.value; 
+    let m4 = +s4.value; let m5 = +s5.value;
+
+    if(m1==""||m2==""||m3==""||m4==""||m5==""){
+        alert("Enter all marks!");return;
+    }
+
+    let total = m1+m2+m3+m4+m5;
+    let percent = (total/5).toFixed(2);
+
+    showName.innerText = "Name: "+name;
+    showRoll.innerText = "Roll No: "+roll;
+
+    m1.innerText = s1.value;
+    m2.innerText = s2.value;
+    m3.innerText = s3.value;
+    m4.innerText = s4.value;
+    m5.innerText = s5.value;
+
+    total.innerText = total;
+    percent.innerText = percent+"%";
+
+    // Save in LocalStorage
+    localStorage.setItem("result_"+roll, JSON.stringify({
+        name, roll, m1, m2, m3, m4, m5, total, percent
+    }));
+
+    resultCard.style.display = "block";
+}
+</script>
+
+</body>
+</html>

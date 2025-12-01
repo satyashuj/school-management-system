@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Login</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#e9f2ff;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* container for left image + login box */
+.main-container{
+    display:flex;
+    align-items:center;
+    gap:70px;
+}
+
+/* left image panel */
+.image-panel img{
+    width:4\550px;
+    height:350px;
+    border-radius:10px;
+    object-fit:cover;
+    box-shadow:0 0 12px rgba(0,0,0,.3);
+}
+
+.box{
+    width:350px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.box input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border:2px solid #0052cc;
+    border-radius:5px;
+}
+
+.btn{
+    background:#0052cc;
+    color:white;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    text-decoration:none;
+    font-weight:bold;
+    border:none;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+a{
+    color:#0052cc;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="main-container">
+
+    <!-- Left Side Photo Panel -->
+    <div class="image-panel">
+        <img src="https://i.ytimg.com/vi/CAObkut_hKI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDzMsWGv4y2nVK1jsZGB9SuUpZMNA" alt="Teacher">
+    </div>
+
+    <!-- Login Box -->
+    <div class="box">
+        <h2>Teacher Login</h2>
+
+        <input type="text" id="tName" placeholder="Enter Teacher Name">
+        <input type="password" id="tPass" placeholder="Enter Password">
+
+        <button onclick="teacherLogin()" class="btn">Login</button>
+
+        <p id="tError" class="error"></p>
+
+        <p>New Teacher? <a href="teacher-register.html">Create Account</a></p>
+        <p><a href="index.html">Back to Home</a></p>
+    </div>
+
+</div>
+
+<script>
+// LOGIN FUNCTIONALITY
+function teacherLogin() {
+    let name = document.getElementById("tName").value.trim();
+    let pass = document.getElementById("tPass").value.trim();
+    let error = document.getElementById("tError");
+
+    let teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+
+    let found = teachers.find(tea => tea.name === name && tea.pass === pass);
+
+    if (found) {
+        localStorage.setItem("teacherName", found.name);
+        localStorage.setItem("teacherClass", found.tclass);
+        window.location.href = "teacher-dashboard.html";
+    } else {
+        error.innerText = "Invalid Login! Please try again.";
+    }
+}
+</script>
+
+</body>
+</html>

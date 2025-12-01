@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VP Dashboard</title>
+
+<style>
+body{font-family:Arial;background:#eef5ff;margin:0;}
+.navbar{
+    background:#0052cc;color:white;padding:15px;
+    display:flex;justify-content:space-between;align-items:center;
+}
+.btn{background:red;color:white;padding:8px 15px;
+border-radius:5px;cursor:pointer;border:none;font-weight:bold;}
+.controls{
+    width:90%;margin:20px auto;background:white;
+    padding:20px;border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+.control-item{
+    background:#ffebc2;padding:18px;margin:10px 0;border-radius:6px;
+    font-size:20px;font-weight:bold;
+    cursor:pointer;
+}
+.control-item:hover{background:#ffd68a;}
+h3{color:#0052cc;margin-bottom:12px;}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>Vice Principal Dashboard</h2>
+    <button class="btn" onclick="logoutVP()">Logout</button>
+</header>
+
+<div class="controls">
+    <h3>📌 VP Controls</h3>
+
+    <div class="control-item" onclick="goTo('vp-attendance.html')">📊 View Attendance Graph</div>
+    <div class="control-item" onclick="goTo('vp-result.html')">📈 View Result Graph</div>
+    <div class="control-item" onclick="goTo('vp-messages.html')">📨 Message from Principal</div>
+    <div class="control-item" onclick="goTo('vp-notice.html')">📢 Manage Circular / Notices</div>
+</div>
+
+<script>
+let vp = JSON.parse(localStorage.getItem("loggedVP"));
+if(!vp){ window.location.href="vp-login.html"; }
+
+function logoutVP(){
+    localStorage.removeItem("loggedVP");
+    window.location.href="vp-login.html";
+}
+
+function goTo(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

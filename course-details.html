@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Details</title>
+
+<style>
+body { font-family: Arial; background:#f3f7ff; margin:0; }
+.box {
+    width:90%; margin:40px auto; background:white; padding:20px;
+    border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+h2 { color:#0052cc; text-align:center; }
+p, li { font-size:18px; }
+.back-btn {
+    background:#0052cc; color:white; padding:10px 20px;
+    text-decoration:none; border-radius:5px; display:inline-block; margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2 id="title"></h2>
+    <p id="desc"></p>
+    <h3>Subjects / Streams:</h3>
+    <ul id="subjects"></ul>
+    <a href="course.html" class="back-btn">⬅ Back To Courses</a>
+</div>
+
+<script>
+// URL से Course लेना
+const query = new URLSearchParams(window.location.search);
+let course = query.get("course");
+
+// Details Data
+const details = {
+    primary: {
+        title: "Class 1 - 5 (Primary)",
+        desc: "Foundation level education to make learning fun.",
+        subjects: ["English", "Hindi", "Math", "EVS", "Drawing"]
+    },
+    middle: {
+        title: "Class 6 - 8 (Middle School)",
+        desc: "Stronger academics with language and science skills.",
+        subjects: ["English", "Hindi", "Math", "Science", "Social Science", "Computer"]
+    },
+    high: {
+        title: "Class 9 - 10 (High School)",
+        desc: "Preparing for board examinations with deep concepts.",
+        subjects: ["English", "Hindi", "Math", "Physics", "Chemistry", "Biology", "History", "Geography"]
+    },
+    senior: {
+        title: "Class 11 - 12 (Senior Secondary)",
+        desc: "Career-oriented subjects with stream selection.",
+        subjects: [
+            "Science: PCM / PCB",
+            "Commerce: Business Studies, Accountancy, Economics",
+            "Arts: Political Science, History, Geography"
+        ]
+    }
+};
+
+// Page पर Data लगाना
+if(details[course]) {
+    document.getElementById("title").innerText = details[course].title;
+    document.getElementById("desc").innerText = details[course].desc;
+
+    details[course].subjects.forEach(sub => {
+        let li = document.createElement("li");
+        li.innerText = sub;
+        document.getElementById("subjects").appendChild(li);
+    });
+} else {
+    document.querySelector(".box").innerHTML = "<h2>Invalid Course</h2>";
+}
+</script>
+
+</body>
+</html>

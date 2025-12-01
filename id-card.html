@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Card</title>
+
+<style>
+.card{
+    width:250px;
+    border:2px solid #0052cc;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    margin:auto;
+}
+.card img{
+    width:80px;
+    height:80px;
+    border-radius:5px;
+    object-fit:cover;
+    border:2px solid #000;
+}
+.qr{
+    width:100px;
+    margin-top:10px;
+}
+.info{ font-size:14px; }
+.btn{
+    margin-top:15px;
+    padding:8px 20px;
+    background:#0052cc;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div id="card"></div>
+
+<script>
+let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+
+document.getElementById("card").innerHTML = `
+<div class='card'>
+    <h3>MY SCHOOL - ID CARD</h3>
+    <img src="${stu.photo}" alt="">
+    <p class='info'><strong>ID:</strong> ${stu.studentID}</p>
+    <p class='info'><strong>Name:</strong> ${stu.name}</p>
+    <p class='info'><strong>Class:</strong> ${stu.cls}</p>
+    <img class='qr' src="${stu.qr}">
+    <br>
+    <button class="btn" onclick="window.print()">Print ID Card</button>
+</div>
+`;
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Classes - My School</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f7faff;
+        }
+
+        .navbar {
+            background: #0052cc;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 40px;
+            align-items: center;
+        }
+        .navbar a { 
+            color: white; 
+            text-decoration: none; 
+            margin-left: 12px;
+            font-weight: bold;
+        }
+
+        /* Layout */
+        .container {
+            width: 85%;
+            display: flex;
+            gap: 25px;
+            margin: 35px auto;
+        }
+
+        /* LEFT */
+        .content {
+            width: 60%;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            color: #003d99;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        ul {
+            margin-left: 20px;
+            font-size: 18px;
+            line-height: 28px;
+        }
+
+        .fees-box {
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 20px;
+            background: #0052cc;
+            color: white;
+            border-radius: 8px;
+            width: max-content;
+        }
+
+        /* RIGHT IMAGE */
+        .right-img-box {
+            width: 40%;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.12);
+            text-align: center;
+        }
+
+        .right-img-box img {
+            width: 100%;
+            height: 280px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .right-img-box p {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #003d99;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            background: #003d99;
+            color: white;
+            padding: 12px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <h2>Smart Classes</h2>
+    <div>
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <!-- LEFT Facilities -->
+    <div class="content">
+        <h2>Smart Classroom Facilities</h2>
+        <ul>
+            <li>Interactive Smart Boards</li>
+            <li>High-Speed Internet</li>
+            <li>Digital Learning with Videos</li>
+            <li>Air Conditioned Classrooms</li>
+            <li>Projector-Based Teaching System</li>
+        </ul>
+
+        <div class="fees-box">Smart Class Fees: ₹500 / Month</div>
+    </div>
+
+    <!-- RIGHT Image -->
+    <div class="right-img-box">
+        <img src="https://static.vecteezy.com/system/resources/previews/016/387/226/non_2x/cute-students-in-class-at-school-vector.jpg" alt="Smart Classroom">
+        <p>Modern Digital Learning Environment</p>
+    </div>
+
+</div>
+
+
+<footer>
+    © 2025 My School - All Rights Reserved
+</footer>
+
+</body>
+</html>

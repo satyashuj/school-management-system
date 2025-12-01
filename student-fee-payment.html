@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pay Fees</title>
+<style>
+body { font-family:Arial;background:#eef5ff;margin:0;text-align:center; }
+.box{
+    width:50%;margin:100px auto;background:white;padding:25px;
+    border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+.pay-btn{
+    background:#009933;color:white;padding:12px 25px;
+    border:none;border-radius:8px;font-size:18px;cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Online Fees Payment</h2>
+    <p><strong>Pending Fees: </strong> <span id="amount"></span></p>
+
+    <button class="pay-btn" onclick="completePayment()">Pay Now</button>
+    <p id="msg"></p>
+</div>
+
+<script>
+document.getElementById("amount").innerText = localStorage.getItem("pendingFees");
+
+function completePayment() {
+    let amount = localStorage.getItem("pendingFees");
+    let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+
+    if (!stu) {
+        alert("Please Login Again!");
+        return;
+    }
+
+    localStorage.setItem("feesPaid", "Yes");
+    localStorage.setItem("paidAmount", amount);
+    localStorage.setItem("paymentDate", new Date().toLocaleString());
+
+    document.getElementById("msg").innerHTML = `
+        🎉 Payment Successfully Completed! <br><br>
+        <button class="pay-btn" onclick="downloadReceipt()">Download Receipt</button>
+    `;
+}
+
+// 🎯 Download Fees Receipt TXT File
+function downloadReceipt() {
+    let stu = JSON.parse(localStorage.getItem("loggedStudent"));
+    let amount = localStorage.getItem("paidAmount");
+    let date = localStorage.getItem("paymentDate");
+
+    let receiptData = `
+📘 School Fees Receipt
+
+Student Name  : ${stu.name}
+Class         : ${stu.cls}
+Email         : ${stu.email}
+Amount Paid   : ₹${amount}
+Payment Date  : ${date}
+
+Thank you for paying your school fees!
+My School - Lucknow
+    `;
+
+    let file = new Blob([receiptData], { type: 'text/plain' });
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = "Fee_Receipt.txt";
+    a.click();
+}
+</script>
+
+</body>
+</html>

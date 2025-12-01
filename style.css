@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7faff;
+}
+
+/* Navbar */
+.navbar {
+    background: #0052cc;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 40px;
+    align-items: center;
+}
+.navbar .logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+.navbar .menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.navbar .menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Hero Section */
+.hero {
+    height: 380px;
+    background: url("https://img.freepik.com/premium-vector/school-building-illustration_638438-385.jpg?semt=ais_hybrid&w=740&q=80") no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgb(209, 9, 9);
+    position: relative;
+}
+
+/* Dark overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* Text and Button on Top of Overlay */
+.hero-content {
+    position: relative;
+    z-index: 5;
+}
+
+.hero h2 {
+    font-size: 45px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero .btn {
+    background: #ff9800;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.hero .btn:hover {
+    background: #e68a00;
+}
+
+.btn {
+    margin-top: 20px;
+    background: #ffcc00;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+.menu a.active {
+    font-weight: bold;
+    color: #ffcc00;
+    border-bottom: 2px solid #ffcc00;
+}
+
+/* Features Section */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 15px;
+}
+.card {
+    background: white;
+    width: 30%;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.page {
+    padding: 40px;
+    text-align: center;
+}
+
+.menu a.active {
+    font-weight: bold;
+    color: #ffcc00;
+}
+.admission-form {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    margin: auto;
+    gap: 10px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+
+/* Header */
+.navbar {
+    background: #0052cc;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+}
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+}
+.menu li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+.menu li a.active, .menu li a:hover {
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+    background: url('banner.jpg') no-repeat center/cover;
+    padding: 80px 10px;
+    text-align: center;
+    color: white;
+}
+
+/* Main Section */
+.main-container {
+    display: flex;
+    justify-content: space-between;
+    width: 95%;
+    margin: 30px auto;
+}
+.left-cards {
+    width: 58%;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.15);
+}
+.card h3 {
+    color: #0052cc;
+}
+.card a {
+    text-decoration: none;
+    color: inherit;
+}
+.right-news {
+    width: 35%;
+}
+.box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,.1);
+    margin-bottom: 20px;
+}
+.box h3 {
+    border-bottom: 2px solid #ff9900;
+    padding-bottom: 5px;
+}
+.box ul {
+    padding-left: 18px;
+}
+.box li {
+    padding: 6px 0;
+}
+.new {
+    color: red;
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn {
+    background: #ff9900;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+
+.main-container{
+    display:flex;
+    justify-content: space-between;
+    width:95%;
+    margin:30px auto;
+}
+.left-cards{
+    width:55%;
+}
+.right-news{
+    width:35%;
+}
+.box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
+.box h3{
+    color:#0052cc;
+    border-bottom:2px solid #ff9900;
+    padding-bottom:5px;
+}
+.box ul{
+    margin:10px 0;
+    padding-left:20px;
+}
+.box li{
+    margin:8px 0;
+    font-size:16px;
+    line-height:22px;
+}
+.new{
+    color:red;
+    font-weight:bold;
+}
+
+.admission-form label {
+    font-weight: bold;
+}
+
+.admission-form input,
+.admission-form textarea,
+.admission-form select {
+    padding: 10px;
+    border: 2px solid #0052cc;
+    border-radius: 5px;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar ul li a {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar ul li a:hover {
+    text-decoration: underline;
+    color: yellow;
+}
+
+
+.success {
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+}
+
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+
+.dash-card {
+    width: 22%;
+    background: #ffffff;
+    border-left: 7px solid #0052cc;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.login-box {
+    width: 350px;
+    margin: 120px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,.2);
+    text-align: center;
+}
+.add-student {
+    width: 90%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+
+.student-table th,
+.student-table td {
+    border: 1px solid #0052cc;
+    padding: 10px;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #0052cc;
+    border-radius: 5px;
+}
+
+
+.dash-card h3 {
+    color: #0052cc;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.dash-card p {
+    font-size: 32px;
+    color: #111;
+    font-weight: bold;
+}
+
+
+footer {
+    background: #003d99;
+    color: white;
+    text-align: center;
+    padding: 12px;
+}

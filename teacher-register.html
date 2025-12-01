@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Teacher Account</title>
+
+<style>
+body{font-family:Arial;background:#e9f2ff;margin:0;}
+.box{
+    width:350px;margin:100px auto;background:white;padding:20px;
+    border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);text-align:center;
+}
+.box input, select{width:90%;padding:10px;margin:10px;border:2px solid #0052cc;border-radius:5px;}
+.btn{background:#009933;color:white;padding:10px 20px;border-radius:5px;
+cursor:pointer;text-decoration:none;font-weight:bold;border:none;}
+.success{color:green;font-size:14px;}
+a{color:#0052cc;font-weight:bold;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Teacher Registration</h2>
+
+<input type="text" id="regTname" placeholder="Enter Name">
+<input type="password" id="regTpass" placeholder="Create Password">
+
+<select id="regTclass">
+<option value="">Select Class</option>
+<option value="A">Class A</option>
+<option value="B">Class B</option>
+<option value="C">Class C</option>
+</select>
+
+<button onclick="registerTeacher()" class="btn">Register</button>
+
+<p id="regMsg" class="success"></p>
+<p>Already have account? <a href="teacher-login.html">Login</a></p>
+</div>
+
+<script>
+// SAVE TEACHER IN LOCAL STORAGE
+function registerTeacher() {
+    let name = document.getElementById("regTname").value.trim();
+    let pass = document.getElementById("regTpass").value.trim();
+    let tclass = document.getElementById("regTclass").value.trim();
+    let msg = document.getElementById("regMsg");
+
+    if(name === "" || pass === "" || tclass === ""){
+        msg.style.color="red";
+        msg.innerText = "All fields required!";
+        return;
+    }
+
+    let teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+    teachers.push({ name, pass, tclass });
+
+    localStorage.setItem("teachers", JSON.stringify(teachers));
+
+    msg.style.color="green";
+    msg.innerText = "Account Created Successfully! ✔ Login Now";
+}
+</script>
+
+</body>
+</html>
